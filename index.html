@@ -172,8 +172,6 @@ summary::after { content: ""; position: absolute; right: 6px; top: 24px; width: 
 details[open] summary::after { transform: rotate(225deg); }
 details p { padding-bottom: 20px; color: #dfe6e2; }
 
-.fresh { margin-top: 34px; color: var(--soft); }
-
 /* letöltés */
 .get { min-height: 128svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; padding: 18vh var(--gut) 12vh; }
 .year { display: flex; align-items: center; justify-content: center; font: 700 clamp(104px, 27vw, 400px)/.8 var(--display); letter-spacing: -.02em; }
@@ -406,7 +404,16 @@ footer { background: var(--ink); padding: 30px var(--gut); display: flex; flex-w
 <details><summary>1.0.0</summary><ul class="need"><li>Az első kiadás</li></ul></details>
 <!-- /UJDONSAGOK -->
   </div>
-  <p class="wrap fresh">A weboldal minden este 8 órakor frissül, ha van újdonság. A letöltés gomb mindig a legújabb kiadást adja.</p>
+</section>
+
+<section class="solid" id="weboldal">
+  <div class="wrap">
+    <h2>A weboldal</h2>
+    <div class="data">
+      <p><b>Minden este 8 órakor frissül</b>Ha aznap változott valami a JARVIS-ban, este felkerül ide.</p>
+      <p><b>Mindig a legújabb letöltés</b>A letöltés gomb és az Újdonságok mindig a legfrissebb kiadást mutatják.</p>
+    </div>
+  </div>
 </section>
 
 <section class="get" id="letoltes" data-energy="1" data-dim=".8">
