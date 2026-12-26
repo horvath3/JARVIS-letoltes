@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>JARVIS bemutató</title>
+<meta name="claude:search" content="A JARVIS magyar asztali asszisztens bemutató weboldala. Görgetésre animálódó termékoldal: üveggömb mozog a sötét petrolzöld és rézszínű selyemháttér előtt, közben egy példafeladat lépésről lépésre lefut. Trailer, funkciók, biztonság, AI-motorok, telepítés, kérdések, újdonságok és a korai változat letöltése; a végleges 2027-ben jön. Landing page, product page.">
+<meta name="description" content="JARVIS: magyar asszisztens Windows 11-re. Látja a képernyőt, mozgatja az egeret és gépel helyetted. Érkezik 2027-ben.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="gomb.png">
+<meta property="og:title" content="JARVIS, magyar asszisztens Windows 11-re"><meta property="og:type" content="website">
+<meta property="og:description" content="Mondd el, mit szeretnél. Megcsinálom.">
+<meta property="og:url" content="https://horvath3.github.io/JARVIS-letoltes/"><meta property="og:image" content="https://horvath3.github.io/JARVIS-letoltes/trailer-kep.jpg">
+<style>
+:root { color-scheme: dark; --ink: #04141a; --deep: #0a2129; --text: #f7f1e7; --soft: #c5d0cd; --amber: #ffb469; --mint: #8fe3cf; --danger: #ff8f7a;
+  --line: rgba(255,255,255,.16); --ease: cubic-bezier(.22,1,.36,1); --gut: max(5vw, 18px);
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { background: var(--ink); scroll-padding-top: 76px; scroll-behavior: smooth; }
+body { color: var(--text); font: 400 17px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 650; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(42px, 6vw, 84px); }
+h2 { font-size: clamp(34px, 4.6vw, 62px); }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+ul, ol { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+kbd { font: 600 14px "Segoe UI", system-ui, sans-serif; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.13); border: 1px solid var(--line); white-space: nowrap; }
+.lead { font-size: clamp(18px, 1.6vw, 22px); color: #dfe6e2; max-width: 34em; }
+.wrap { max-width: 1240px; margin-inline: auto; }
+
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; display: block; z-index: -1;
+  background: radial-gradient(60% 50% at 78% 20%, #5a2a16, transparent), radial-gradient(70% 60% at 20% 80%, #0c4049, transparent), var(--ink); }
+.slot { aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
+.nogl .slot { background: url(gomb.png) center/contain no-repeat; }
+
+/* fejléc */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 28px; height: 68px; padding-inline: var(--gut); }
+.top::before { content: ""; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: linear-gradient(rgba(4,20,26,.92) 45%, transparent); }
+.brand { font: 700 19px var(--display); letter-spacing: .04em; text-decoration: none; margin-right: auto; padding: 10px 0; }
+.top nav { display: flex; gap: 22px; }
+.top nav a { text-decoration: none; color: var(--soft); padding: 10px 0; font-size: 16px; }
+.top nav a:hover { color: var(--text); }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 28px; border-radius: 26px; font-weight: 650; text-decoration: none; background: var(--amber); color: #2b1406; transition: background .2s; }
+.pill:hover { background: #ffc78d; }
+.pill.ghost { background: rgba(4,20,26,.6); color: var(--text); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.34); }
+.pill.ghost:hover { background: rgba(255,255,255,.14); }
+.pill.small { min-height: 44px; padding: 6px 20px; font-size: 15px; }
+.pill:disabled { background: rgba(255,180,105,.16); color: var(--amber); box-shadow: inset 0 0 0 1.5px rgba(255,180,105,.55); cursor: not-allowed; }
+
+/* nyitókép */
+.hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 4vw; padding: 90px var(--gut) 60px; }
+.hero > div:first-child { display: grid; gap: 26px; justify-items: start; text-shadow: 0 2px 26px rgba(2,12,16,.75); }
+.hero .slot { width: min(44vw, 74svh); justify-self: center; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; text-shadow: none; }
+
+/* trailer */
+.film { padding: 12vh var(--gut) 16vh; }
+.film .slot { width: 76px; margin: 0 auto 26px; }
+.film h2 { text-align: center; margin-bottom: 40px; }
+.frame { position: relative; max-width: 1240px; margin-inline: auto; aspect-ratio: 16/9; border-radius: clamp(16px, 2.4vw, 32px); overflow: hidden; background: #020a0d; box-shadow: 0 40px 100px rgba(0,6,10,.6), 0 0 0 1.5px rgba(255,255,255,.2); will-change: transform; }
+.frame video { width: 100%; height: 100%; display: block; }
+.play { position: absolute; inset: 0; width: 100%; background: linear-gradient(transparent 55%, rgba(2,10,13,.72)); display: flex; align-items: end; padding: clamp(14px, 3vw, 36px); }
+.play span { display: flex; align-items: center; gap: 14px; font-weight: 650; font-size: clamp(16px, 1.7vw, 21px); }
+.play i { width: 64px; height: 64px; border-radius: 50%; background: var(--amber); display: grid; place-items: center; transition: transform .3s var(--ease); }
+.play:hover i { transform: scale(1.1); }
+.play svg { width: 26px; fill: #2b1406; margin-left: 4px; }
+
+/* rögzített jelenetek: a görgetés viszi előre őket */
+.pin { height: 560vh; }
+.stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; display: flex; flex-direction: column; padding: 84px var(--gut) 26px; }
+.capt { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 22px; align-items: center; width: 100%; max-width: 1160px; margin: 0 auto 22px; }
+.capt h2 { font-size: clamp(27px, 3.7vw, 50px); }
+.capt ol { display: grid; }
+.capt li { grid-area: 1/1; align-self: center; transition: opacity .35s, transform .55s var(--ease); }
+.capt li p { color: #dfe6e2; margin-top: 6px; }
+.js .capt li:not(.on) { opacity: 0; transform: translateY(18px); }
+.js .capt li.gone { transform: translateY(-18px); }
+
+.desk { position: relative; flex: 1; width: 100%; max-width: 1160px; margin-inline: auto; border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, #17606a, #0b3a45 52%, #7a3b20); box-shadow: 0 34px 90px rgba(0,6,10,.6), 0 0 0 7px #061a20, 0 0 0 8.5px rgba(255,255,255,.24); font-size: 15px; line-height: 1.4; }
+.desk::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; left: -22%; top: 42%; background: linear-gradient(#0f4b56, #08303a); }
+.desk::after { content: ""; position: absolute; width: 80%; aspect-ratio: 1; border-radius: 50%; right: -26%; top: 62%; background: linear-gradient(#a4532b, #4d2415); }
+.task { position: absolute; z-index: 2; inset: auto 0 0; height: 46px; background: rgba(4,20,26,.9); display: flex; justify-content: center; align-items: center; gap: 10px; }
+.task i { width: 30px; height: 30px; border-radius: 9px; background: #2c5c66; display: grid; place-items: center; font: 700 14px var(--display); font-style: normal; color: var(--text); }
+.task i:nth-child(2) { background: #c98a4f; } .task i:nth-child(3) { background: #1f4468; }
+.task i.open { box-shadow: 0 5px 0 -2px var(--amber); }
+.win { position: absolute; z-index: 1; left: 4%; top: 7%; width: 55%; bottom: 76px; border-radius: 14px; background: #10252f; box-shadow: 0 18px 44px rgba(0,8,12,.5), 0 0 0 1px rgba(255,255,255,.16); display: flex; flex-direction: column; overflow: hidden; transform-origin: 50% 110%; }
+.win header { display: flex; justify-content: space-between; padding: 9px 14px; background: #0a1a22; font-weight: 600; }
+.win header span { letter-spacing: 5px; color: var(--soft); }
+.find { margin: 14px; padding: 9px 14px; min-height: 40px; border-radius: 10px; background: #071319; border: 1.5px solid rgba(255,255,255,.2); }
+.find.hot { border-color: var(--mint); }
+.find:empty::before, .ask b:empty::before { content: attr(data-hint); color: #9fb0b0; font-weight: 400; }
+.games { padding: 0 14px; display: grid; gap: 8px; }
+.games li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 10px; background: rgba(255,255,255,.06); }
+.games li > i { flex: none; width: 58px; height: 40px; border-radius: 7px; background: linear-gradient(#e7a55d 48%, #4f8a52 48% 74%, #396b41 74%); }
+.games li:nth-child(2) > i { background: linear-gradient(130deg, #24496b 50%, #6f9fc0 50%); } .games li:nth-child(3) > i { background: radial-gradient(circle at 65% 45%, #ffcf96 22%, #6e2e22 24%); }
+.games li b { flex: 1; font-weight: 600; }
+.set { margin: auto 14px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip, .inst { padding: 7px 14px; border-radius: 10px; background: rgba(255,255,255,.12); font-weight: 600; white-space: nowrap; }
+.inst { background: #2d7fa8; margin-left: auto; }
+.chip.hot { background: var(--mint); color: #06302a; }
+.load { flex-basis: 100%; height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
+.load i { display: block; height: 100%; background: var(--mint); transform-origin: 0 0; transform: scaleX(1); }
+.isle { position: absolute; z-index: 3; right: 3%; top: 6%; width: 35%; border-radius: 26px; padding: 14px; background: rgba(7,30,38,.95); box-shadow: 0 18px 44px rgba(0,8,12,.5), inset 0 0 0 1.4px rgba(255,255,255,.3); display: grid; gap: 12px; }
+.now { display: flex; align-items: center; gap: 12px; } .now img { width: 48px; height: 48px; }
+.now b, .now span { display: block; } .now span { font-size: 14px; color: var(--soft); }
+.ask { border-radius: 18px; background: rgba(2,12,16,.7); padding: 11px 15px; min-height: 86px; } .ask b { font-weight: 500; }
+.plan { display: grid; gap: 9px; padding: 0 4px 4px; }
+.plan li { display: flex; gap: 10px; align-items: center; color: var(--soft); transition: opacity .3s; }
+.plan i { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.7px solid rgba(255,255,255,.45); display: grid; place-items: center; }
+.plan .now-on { color: var(--text); font-weight: 650; } .plan .now-on i { border: 3px solid var(--amber); }
+.plan .ok i { background: var(--mint); border-color: var(--mint); } .plan .ok i::after { content: ""; width: 5px; height: 9px; margin-top: -2px; border: solid #06302a; border-width: 0 2.4px 2.4px 0; transform: rotate(42deg); }
+.arrow { position: absolute; z-index: 5; left: 0; top: 0; width: 30px; height: 34px; }
+.arrow svg { width: 30px; display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+.arrow i { position: absolute; left: -24px; top: -24px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--mint); opacity: 0; }
+.note { text-align: center; font-size: 14px; color: var(--soft); margin-top: 18px; }
+
+/* közbeszólás */
+#allj { height: 460vh; }
+#allj .stick { align-items: center; justify-content: center; gap: 4vh; text-align: center; }
+#allj .slot { width: min(40svh, 68vw); }
+.says { display: grid; width: 100%; }
+.says li { grid-area: 1/1; }
+.says strong { display: block; font: 700 clamp(44px, 9vw, 136px)/1 var(--display); letter-spacing: -.035em; text-shadow: 0 4px 40px rgba(2,12,16,.7); }
+.says p { margin: 20px auto 0; font-size: clamp(17px, 1.6vw, 21px); max-width: 32em; text-shadow: 0 1px 12px rgba(2,12,16,.95); }
+
+/* engedélykérés */
+.safe { min-height: 120svh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 6vw; align-items: center; padding: 14vh var(--gut); }
+.safe .slot { width: min(32vw, 420px); justify-self: center; }
+.safe > div:last-child { display: grid; gap: 26px; }
+.card { background: rgba(6,25,31,.95); box-shadow: inset 0 0 0 1.5px var(--amber); border-radius: 26px; padding: clamp(20px, 2.6vw, 32px); display: grid; gap: 16px; max-width: 580px; }
+.card small { color: var(--amber); font-size: 15px; font-weight: 650; }
+.card h3 { font-size: clamp(22px, 2.2vw, 29px); line-height: 1.2; letter-spacing: -.01em; }
+.card div { display: flex; flex-wrap: wrap; gap: 10px; }
+.asks { display: flex; flex-wrap: wrap; gap: 6px 26px; font: 600 clamp(19px, 1.9vw, 25px)/1.4 var(--display); max-width: 720px; }
+
+/* mire kérheted */
+.can { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 6vw; padding: 12vh var(--gut); }
+.side { position: sticky; top: 16vh; align-self: start; display: grid; gap: 34px; }
+.side .slot { width: min(24vw, 300px); }
+.can ul { padding-block: 10vh 16vh; display: grid; gap: 11vh; }
+.can li q { display: block; quotes: "„" "”"; font: 650 clamp(27px, 3.3vw, 46px)/1.14 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.can li p { margin-top: 12px; color: #dfe6e2; font-size: 18px; }
+.js .can li { opacity: .52; transition: opacity .4s; } .js .can li.on { opacity: 1; }
+
+/* motorok, adatok, kérdések */
+.solid { background: var(--deep); padding: 13vh var(--gut); }
+.solid .lead { margin-top: 20px; }
+.engines { margin: 52px 0 13vh; border-top: 1px solid var(--line); }
+.engines li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 30px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.engines b { font: 650 clamp(24px, 2.6vw, 36px)/1.15 var(--display); letter-spacing: -.015em; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; }
+.two h2 { font-size: clamp(30px, 3.2vw, 44px); margin-bottom: 26px; }
+.solid.alt { background: #0d2c36; }
+.solid h3 { font-size: 26px; margin-bottom: 18px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 44px 0 9vh; counter-reset: s; }
+.steps li { counter-increment: s; } .steps li::before { content: counter(s); display: block; font: 700 64px/1 var(--display); color: var(--amber); }
+.steps b { display: block; font: 650 25px/1.2 var(--display); margin: 12px 0 8px; }
+.need { display: grid; gap: 12px; } .need li, .news li { padding-left: 24px; position: relative; }
+.need li::before, .news li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); }
+.need li:has(kbd) { padding-left: 0; } .need li:has(kbd)::before { display: none; } .need kbd { margin-right: 10px; }
+.news { columns: 2; column-gap: 6vw; margin: 40px 0 9vh; } .news li { break-inside: avoid; margin-bottom: 16px; }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 6vw; margin-top: 34px; }
+.feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 56px 5vw; margin-top: 46px; }
+.feats ul { display: grid; gap: 14px; } .feats li { color: #dfe6e2; } .feats b { color: var(--mint); }
+details .need { padding-bottom: 22px; }
+.data { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 6vw; margin-top: 36px; } .data b { display: block; font-size: 20px; color: var(--mint); }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 17px 34px 17px 0; font-weight: 650; font-size: 19px; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 6px; top: 24px; width: 9px; height: 9px; border: solid var(--amber); border-width: 0 2.4px 2.4px 0; transform: rotate(45deg); transition: transform .25s; }
+details[open] summary::after { transform: rotate(225deg); }
+details p { padding-bottom: 20px; color: #dfe6e2; }
+
+/* letöltés */
+.get { min-height: 128svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; padding: 18vh var(--gut) 12vh; }
+.year { display: flex; align-items: center; justify-content: center; font: 700 clamp(104px, 27vw, 400px)/.8 var(--display); letter-spacing: -.02em; }
+.year .slot { width: .72em; margin-inline: .02em .05em; }
+.get h2 { font-size: clamp(30px, 4vw, 54px); }
+.get p { text-shadow: 0 1px 14px rgba(2,12,16,.95); }
+footer { background: var(--ink); padding: 30px var(--gut); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; font-size: 15px; color: var(--soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 1080px) { .top nav a:nth-child(-n+2) { display: none; } }
+@media (max-width: 860px) {
+  .top nav { display: none; }
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 30px; padding-top: 84px; }
+  .hero .slot { order: -1; width: min(66vw, 38svh); }
+  .hero > div:first-child { gap: 18px; }
+  .safe, .can, .two { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .safe .slot { width: 46vw; }
+  .side { position: static; } .side .slot { width: 38vw; } .can ul { padding-block: 0 6vh; }
+  .engines li, .steps, .faq, .data { grid-template-columns: minmax(0, 1fr); } .news { columns: 1; }
+}
+@media (max-width: 700px) {
+  .capt { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
+  .capt li p { font-size: 15px; line-height: 1.4; }
+  .desk { font-size: 14px; }
+  .isle { left: 3%; right: 3%; width: auto; top: 10px; padding: 10px; gap: 8px; border-radius: 22px; } .now img { width: 38px; height: 38px; }
+  .ask { min-height: 60px; padding: 8px 13px; } .plan { grid-template-columns: 1fr 1fr; gap: 7px; font-size: 13px; }
+  .win { left: 3%; width: 94%; top: auto; height: calc(100% - 262px); min-height: 215px; bottom: 54px; } .win header { padding: 6px 12px; } .find { margin: 8px 10px; padding: 7px 12px; min-height: 36px; }
+  .games { padding: 0 10px; } .games li { padding: 5px 8px; } .games li > i { width: 44px; height: 30px; } .games li:nth-child(3) { display: none; } .set { margin: auto 10px 10px; } .chip { padding: 6px 10px; }
+}
+/* kevesebb mozgás: a jelenetek állóképként, egymás alatt jelennek meg */
+.calm { scroll-behavior: auto; }
+.calm .pin, .calm #allj { height: auto; } .calm .stick { position: static; height: auto; min-height: 100svh; }
+.calm .desk { min-height: 520px; } .calm .says li { grid-area: auto; padding-block: 24px; } .calm .can li { opacity: 1; }
+.calm * { transition: none !important; }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#kezdet">JARVIS</a>
+  <nav aria-label="Oldal részei"><a href="#trailer">Trailer</a><a href="#munka">Így dolgozik</a><a href="#biztonsag">Biztonság</a><a href="#funkciok">Funkciók</a><a href="#telepites">Telepítés</a><a href="#kerdesek">Kérdések</a><a href="#ujdonsagok">Újdonságok</a></nav>
+  <a class="pill small" href="#letoltes">Letöltés</a>
+</header>
+
+<main>
+<section class="hero" id="kezdet" data-energy=".35" data-dim=".85">
+  <div>
+    <h1>Mondd el, mit szeretnél. Megcsinálom.</h1>
+    <p class="lead">A JARVIS magyar asszisztens Windows 11-re. Látja a képernyőt, mozgatja az egeret és gépel helyetted.</p>
+    <div class="acts"><a class="pill" href="#letoltes" id="heroGet">Hamarosan, 2027-ben</a><a class="pill ghost" href="#trailer">Trailer megnézése</a></div>
+  </div>
+  <div class="slot"></div>
+</section>
+
+<section class="film" id="trailer" data-energy=".7" data-dim=".5">
+  <div class="slot"></div>
+  <h2>Nézd meg 54 másodpercben</h2>
+  <div class="frame" id="frame">
+    <video id="video" preload="none" playsinline poster="trailer-kep.jpg" aria-label="A JARVIS trailere"></video>
+    <button class="play" id="play"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i>Trailer lejátszása</span></button>
+  </div>
+</section>
+
+<section class="pin" id="munka" data-energy=".9" data-dim=".42">
+  <div class="stick">
+    <div class="capt"><div class="slot"></div>
+      <ol id="capt">
+        <li class="on"><h2>Elmondod, mit szeretnél</h2><p>Leírod vagy kimondod, a saját szavaiddal. Több lépést is kérhetsz egyszerre.</p></li>
+        <li><h2>Lépésekre bontja</h2><p>Mielőtt nekiáll, megmutatja a tervét.</p></li>
+        <li><h2>Kattint és gépel helyetted</h2><p>Úgy használja a programjaidat, ahogy te tennéd.</p></li>
+        <li><h2>Te közben mindent látsz</h2><p>A kis üveglap végig mutatja, hol tart.</p></li>
+      </ol></div>
+    <div class="desk" id="desk" role="img" aria-label="Szemléltető ábra: JARVIS megnyitja a Steamet, megkeresi a Stardew Valley játékot, kiválasztja a D meghajtót, és elindítja a letöltést.">
+      <div class="win" id="win">
+        <header>Steam <span>•••</span></header>
+        <div class="find" id="find" data-hint="Keresés">Stardew Valley</div>
+        <ul class="games" id="games"><li><i></i><b>Stardew Valley</b></li><li><i></i><b>Hegyi túra</b></li><li><i></i><b>Naplemente</b></li></ul>
+        <div class="set"><span class="chip">C:\</span><span class="chip" id="drive">D:\Games</span><span class="inst" id="inst">Telepítés</span><div class="load"><i id="load"></i></div></div>
+      </div>
+      <div class="isle">
+        <div class="now"><img src="gomb.png" alt=""><div><b>JARVIS</b><span id="state">Kész vagyok</span></div></div>
+        <div class="ask"><b id="ask" data-hint="Mit csináljak?">Nyisd meg a Steamet, keresd meg a Stardew Valley-t, és töltsd le a D meghajtóra.</b></div>
+        <ul class="plan" id="plan"><li class="ok"><i></i>Megnyitom a Steamet</li><li class="ok"><i></i>Megkeresem a játékot</li><li class="ok"><i></i>Kiválasztom a D-t</li><li class="ok"><i></i>Indítom a letöltést</li></ul>
+      </div>
+      <div class="task"><i>J</i><i></i><i id="icon">S</i></div>
+      <div class="arrow" id="arrow"><i></i><svg viewBox="0 0 24 27"><path d="M2 1l18 11.5-8.2 1.6L7.500 22z" fill="#fff" stroke="#07151b" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+    <p class="note">Szemléltető ábra, nem valódi képernyőfelvétel.</p>
+  </div>
+</section>
+
+<section class="pin" id="allj" data-energy=".8" data-dim=".9">
+  <div class="stick">
+    <div class="slot"></div>
+    <ul class="says" id="says">
+      <li><strong>Bármikor közbeszólhatsz.</strong><p>Szóban és írásban is, miközben dolgozik.</p></li>
+      <li><strong>„Állj.”</strong><p>És megáll. A <kbd>Ctrl + Alt + X</kbd> bármelyik programból azonnal leállítja.</p></li>
+      <li><strong>„Nem azt, a másikat.”</strong><p>Javíthatod menet közben. Ha megfogod az egeret, megvárja, amíg elengeded.</p></li>
+      <li><strong>„Folytasd.”</strong><p>És megy tovább.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="safe" id="biztonsag" data-energy=".3" data-dim=".45">
+  <div class="slot"></div>
+  <div>
+    <h2>A fontos dolgokról te döntesz</h2>
+    <p class="lead">Ezek előtt mindig megkérdez:</p>
+    <ul class="asks"><li>fizetés</li><li>törlés</li><li>üzenetküldés</li><li>fiókbeállítás</li><li>programfájl indítása</li><li>parancs futtatása</li></ul>
+    <div class="card"><small>Törlés</small><h3 id="cardText" aria-live="polite">A Lomtárba tegyem a „régi képek” mappát?</h3>
+      <div id="cardBtns"><button class="pill small" id="yes">Igen</button><button class="pill small ghost" id="no">Ne</button></div></div>
+    <p>Jelszómezőbe és kártyaszámot nem ír, ezeket neked kell megadnod. Próbáld ki a kártyát, itt nem törlődik semmi.</p>
+  </div>
+</section>
+
+<section class="can" id="tudas" data-energy=".6" data-dim=".4">
+  <div class="side"><div class="slot"></div><h2>Kérd úgy, ahogy másnak mondanád</h2></div>
+  <ul id="can">
+    <li><q>Nyisd meg a Számológépet.</q><p>Programokat nyit meg, akár AI-motor nélkül is.</p></li>
+    <li><q>Rendezd mappákba a letöltéseimet.</q><p>Rendet rak a fájljaid között. Amit töröl, az a Lomtárba kerül.</p></li>
+    <li><q>Keress lo-fi zenét a YouTube-on.</q><p>Weboldalakat kezel a böngésződben.</p></li>
+    <li><q>Keresd meg a Steamen, és töltsd le a D meghajtóra.</q><p>Játékokat keres és telepít.</p></li>
+    <li><q>Halkítsd le. Mennyi hely van a D-n?</q><p>Állítja a hangerőt, és utánanéz a géped adatainak.</p></li>
+    <li><q>Jegyezd meg, hogy a játékaimat a D meghajtón tartom.</q><p>Emlékszik rá, és a következő feladatnál már számol vele.</p></li>
+    <li><q>Jarvis!</q><p>Ha bekapcsolod, a nevére is figyel. Egyébként a <kbd>Ctrl + Alt + J</kbd> előhívja, a <kbd>Ctrl + Alt + K</kbd> után pedig beszélhetsz hozzá.</p></li>
+  </ul>
+</section>
+
+<section class="solid" id="motor" data-energy=".2" data-dim=".3" data-off>
+  <div class="wrap">
+    <h2>Te választod, melyik AI hajtsa</h2>
+    <p class="lead">A JARVIS a te kulcsoddal kapcsolódik a kiválasztott szolgáltatóhoz, és bármikor válthatsz.</p>
+    <ul class="engines">
+      <li><b>Google Gemini</b><span>Van ingyenes kerete. Ott a Google felhasználhatja az adatokat a termékei fejlesztéséhez.</span></li>
+      <li><b>Anthropic Claude</b><span>Fizetős, használat szerint.</span></li>
+      <li><b>OpenAI</b><span>Fizetős, használat szerint.</span></li>
+      <li><b>xAI Grok</b><span>Fizetős, használat szerint.</span></li>
+      <li><b>Ollama</b><span>Ingyenes, és a saját gépeden fut. Lassabb, és képet is értő, eszközöket is hívni tudó modell kell hozzá.</span></li>
+    </ul>
+    <h2>Hol vannak az adataid?</h2>
+    <ul class="data">
+      <li><b>A hangod alapból a gépeden marad</b>A beszédet a géped ismeri fel. Ha bekapcsolod a pontosabb beszédértést, a neki szánt mondataidat a Google Gemini írja le.</li>
+      <li><b>A képernyőkép a választott AI-hoz kerül</b>Munka közben látnia kell, mit csinál, ezért zárd be, amit nem szeretnél megmutatni. Ollamával ez is a gépeden marad.</li>
+      <li><b>A felolvasó hangot te választod</b>Szabolcs a Windows saját hangja. Tamás online szolgáltatás, nála a felolvasott szöveg a Microsofthoz kerül.</li>
+      <li><b>A kulcsaidat a Windows őrzi</b>A Windows hitelesítőadat-tárában vannak. A beállításaid, emlékeid és előzményeid a saját gépeden maradnak.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="solid alt" id="funkciok">
+  <div class="wrap">
+    <h2>Amit most tud</h2>
+    <div class="feats">
+<!-- FUNKCIOK -->
+<div><h3>Gépkezelés</h3><ul><li><b>Képernyő:</b> látja az elsődleges monitort és az ablakok gombjait.</li><li><b>Egér és billentyűzet:</b> látható mozgással kattint, húz, görget és gépel. Az egér sebessége állítható.</li><li><b>Programok és ablakok:</b> megnyitja, előhozza és kezeli őket.</li><li><b>Parancsok:</b> ha másképp nem megy, PowerShell-parancsot futtat, de mindegyiket előbb jóvá kell hagynod.</li></ul></div>
+<div><h3>Játékok és web</h3><ul><li><b>Steam:</b> keres az áruházban, megnyitja a telepítőablakot, elindítja a játékot, és megnézi, hol tart a letöltés.</li><li><b>Más indítók:</b> ha megnevezel egyet, például a Wargamingot, azt használja.</li><li><b>Web:</b> weboldalakat nyit meg és kezel a böngésződben.</li></ul></div>
+<div><h3>Fájlok és gép</h3><ul><li><b>Fájlok:</b> keres, mappát készít, áthelyez és átnevez. Meglévő fájlt nem ír felül.</li><li><b>Törlés:</b> a Lomtárba tesz, nem töröl véglegesen.</li><li><b>Hang és lejátszás:</b> állítja a hangerőt, és vezérli a lejátszást.</li><li><b>Gépállapot:</b> megmondja a szabad helyet, a memóriát, a processzort és az akkumulátor töltöttségét.</li></ul></div>
+<div><h3>Beszéd</h3><ul><li><b>Beszédértés:</b> a hangodat alapból a géped ismeri fel. Bekapcsolható a pontosabb, Google Geminis beszédértés.</li><li><b>Felolvasás:</b> két magyar hang közül választhatsz: Szabolcs vagy Tamás.</li><li><b>„Jarvis” szóra ébredés (béta):</b> alapból ki van kapcsolva.</li><li><b>Felirat:</b> szóról szóra mutatja, amit JARVIS mond.</li></ul></div>
+<div><h3>Munka közben</h3><ul><li><b>Terv:</b> lépésekre bontja a feladatot, és mutatja, hol tart.</li><li><b>Közbeszólás:</b> „állj”, „várj”, „folytasd”, „nem azt, a másikat”. Ha megfogod az egeret, megvárja, amíg elengeded.</li><li><b>Kis nézet:</b> az ablak félreáll, és egy kis üveglap marad a képernyőn.</li><li><b>Visszakérdezés:</b> ha csak te tudsz dönteni, megkérdez, és megvárja a válaszod.</li></ul></div>
+<div><h3>Biztonság</h3><ul><li><b>Engedélykérés:</b> fizetés, törlés, üzenetküldés, fiókbeállítás, programfájl indítása és parancsfuttatás előtt. Kérheted minden lépésnél is.</li><li><b>Jelszó és kártyaszám:</b> ezeket nem írja be, neked kell megadnod.</li><li><b>Azonnali leállítás:</b> Ctrl + Alt + X, bármelyik programból.</li><li><b>Kulcsok:</b> a Windows hitelesítőadat-tárában vannak.</li></ul></div>
+<div><h3>Személyre szabás</h3><ul><li><b>Emlékek:</b> megjegyzi, amit kérsz, és figyelembe veszi a feladatoknál.</li><li><b>Előzmények:</b> lépésről lépésre visszanézhető, mit csinált, és újra is kérheted.</li><li><b>AI-motor:</b> Google Gemini, Anthropic Claude, OpenAI, xAI Grok vagy helyi Ollama.</li><li><b>Felvételek:</b> beállíthatod, hogy látszódjon-e az OBS-ben és a képernyőképeken.</li></ul></div>
+<div><h3>Segítség és telepítés</h3><ul><li><b>Bemutató:</b> az első indításkor körbevezet, és újranézhető.</li><li><b>Telepítő:</b> ugyanaz a fájl telepít és frissít, a beállításaid megmaradnak.</li></ul></div>
+<!-- /FUNKCIOK -->
+    </div>
+  </div>
+</section>
+
+<section class="solid" id="telepites">
+  <div class="wrap">
+    <h2>Telepítés három lépésben</h2>
+    <ol class="steps">
+      <li><b>Töltsd le</b>Egyetlen fájl, a <a href="#letoltes">letöltés gomb</a> mindig a legújabb változatot adja.</li>
+      <li><b>Indítsd el</b>Nem kell hozzá Python vagy rendszergazdai jog. A Windows figyelmeztethet, hogy ismeretlen a kiadója, mert a telepítő nincs digitálisan aláírva.</li>
+      <li><b>Válassz AI-motort</b>Beállítások, AI-motor: add meg a kulcsodat, és nyomd meg a Kipróbálom gombot. Az első indításkor egy bemutató is körbevezet.</li>
+    </ol>
+    <div class="two">
+      <div><h3>Ez kell hozzá</h3>
+        <ul class="need">
+          <li>64 bites Windows 11</li>
+          <li>Kb. 1,3 GB szabad hely a programnak, és további 800 MB a telepítőfájlnak</li>
+          <li>Mikrofon, ha beszélni is szeretnél hozzá</li>
+          <li>Az összetett feladatokhoz API-kulcs és internet, vagy a gépeden futó Ollama</li>
+          <li>OpenGL 3.0-t tudó videokártya ajánlott, nélküle jobban terheli a gépet</li>
+        </ul></div>
+      <div><h3>Gyorsbillentyűk</h3>
+        <ul class="need">
+          <li><kbd>Ctrl + Alt + J</kbd> Előhívás</li>
+          <li><kbd>Ctrl + Alt + K</kbd> Beszéd</li>
+          <li><kbd>Ctrl + Alt + X</kbd> Azonnali leállítás</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="solid alt" id="kerdesek">
+  <div class="wrap">
+    <h2>Kérdések</h2>
+    <div class="faq">
+      <div>
+        <details open><summary>Mikor tölthető le?</summary><p id="faqWhen">2027-ben. A program már működik, de még aktív fejlesztés alatt áll.</p></details>
+        <details><summary>Működik AI-motor nélkül is?</summary><p>Csak programokat tud megnyitni, például: „nyisd meg a Számológépet”. Minden máshoz kell egy AI-motor. Kezdésnek a Google Gemini a legegyszerűbb, mert van ingyenes kerete.</p></details>
+        <details><summary>Tud magyarul?</summary><p>Igen, magyarul készült: magyarul kérheted, magyarul válaszol, és magyar hangon is megszólal.</p></details>
+        <details><summary>Figyel, ha nem hozzá beszélek?</summary><p>A „Jarvis” szóra ébredés béta funkció, és alapból ki van kapcsolva. Kikapcsolva sosem figyel magától.</p></details>
+      </div>
+      <div>
+        <details><summary>Hogyan frissítsem?</summary><p>Töltsd le és indítsd el az újabb telepítőt. A beállításaid, emlékeid és kulcsaid megmaradnak. Ha közben hiba történik, a régi változat marad. Magától még nem frissül.</p></details>
+        <details><summary>Hogyan távolítsam el?</summary><p>Windows Gépház, Alkalmazások, JARVIS. A beállításaid megmaradnak, hacsak nem kéred a törlésüket.</p></details>
+        <details><summary>Mennyire bízhatok az engedélykérésben?</summary><p>A program az AI jelzése és a gombok felirata alapján dönti el, mikor kérdezzen. Ha egy gombnak nincs felismerhető felirata, csak az AI jelzésére támaszkodhat, ezért fontos dolgoknál figyeld, mit csinál.</p></details>
+        <details><summary>Mit nem tud még?</summary><p>Csak az elsődleges monitort látja. A rendszergazdaként futó ablakokat és a Windows engedélykérő ablakát nem tudja kezelni, és teljes képernyős játékokban nem megbízható.</p></details>
+        <details><summary>Milyen más programokra épül?</summary><p>Qt és PySide6 (LGPL-3.0, GPL-2.0 vagy GPL-3.0), faster-whisper, CTranslate2, a Whisper small modell és az ONNX Runtime (MIT), edge-tts (LGPL-3.0 és MIT), PyAV (BSD-3-Clause), sounddevice (MIT), anthropic és openai (Apache-2.0), uiautomation (Apache-2.0), comtypes és PyWinRT (MIT), mss (MIT), Pillow (MIT-CMU), NumPy (BSD-3-Clause és mások), psutil (BSD-3-Clause), PyInstaller (GPL-2.0-or-later, kivétellel).</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="solid" id="ujdonsagok">
+  <div class="wrap">
+<!-- UJDONSAGOK -->
+<h2>Újdonságok: 1.0.6</h2>
+<ul class="news"><li>Az OBS-ben, a képernyőképeken és a felvételeken is látszik; a Beállításokban kikapcsolható</li><li>Nagyobb, fényesebb gömb: a te hangodra zölden, az övére borostyánszínben hullámzik</li><li>Nem süketül meg többé: zajban, zenében, elnémuló mikrofonnál és feladat után is hallja az új kérést</li><li>Ha kérdez, türelmesen megvárja a válaszodat, és az „Igen, kérlek” vagy „Jó, csináld” is elég neki</li><li>Mindig kiírja, hogy épp hallgat-e, vagy előbb a nevét kell mondanod</li><li>Lefagyott feladat után sem kell újraindítani</li><li>Jóval ritkábban ébred fel tévedésből, és kikapcsolva sosem figyel magától; a funkció béta jelölést kapott</li><li>Jobban érti a kérést: ha megnevezel egy indítót (például Wargaming), azt használja, nem a Steamet</li><li>Új beállítás: pontosabb magyar beszédértés a Google Geminivel</li><li>A „Jarvis” szóra a kis üveglap felül középen jelenik meg, és onnan beszél veled</li><li>Felirat az üveglap mellett: szóról szóra mutatja, amit JARVIS mond</li><li>Javítva: engedélyezés után a kattintás a Gépház felugró menüiben is célba ér, így az eltávolítás végigmegy</li><li>Ha egy program maga is rákérdez, a második engedélykérés kiírja, hogy ez a végleges megerősítés</li><li>Ha egy engedélyezett kattintás után nem történik semmi, JARVIS észreveszi, és más módot keres</li></ul>
+<h3>Korábbi változatok</h3>
+<details><summary>1.0.5</summary><ul class="need"><li>Javítva: a kis üveglapon mindig látszik a beviteli mező, a mikrofon és minden gomb</li><li>Hosszú kérésnél és kérdésnél sem csúszik szét az üveglap, így munka közben is közbeszólhatsz</li></ul></details>
+<details><summary>1.0.4</summary><ul class="need"><li>Javítva: engedélyezéskor nem zárul be a program menüje, például a Gépház Eltávolítás menüje</li><li>Ha egy menü mégis bezárul, JARVIS újra kinyitja, és nem kérdezi meg még egyszer ugyanazt</li><li>Engedély után csak arra a gombra kattint, amire az engedélyt kapta</li></ul></details>
+<details><summary>1.0.3</summary><ul class="need"><li>Bemutató az első indításkor: körbevezet, és megmutatja, mit tud a JARVIS</li><li>Fejlesztési útmutató: hol tart a program, és hogyan frissíts</li><li>Mindkettő újranézhető: Beállítások, Segítség</li></ul></details>
+<details><summary>1.0.2</summary><ul class="need"><li>Állandó, saját telepítő: ugyanaz a fájl telepít és frissít is</li><li>Frissítéskor megmaradnak a beállításaid, emlékeid és kulcsaid</li><li>Ha a frissítés közben hiba történik, a régi változat megmarad</li></ul></details>
+<details><summary>1.0.1</summary><ul class="need"><li>Sokkal kisebb processzorterhelés</li><li>Folyamatos görgetés a Beállításokban</li></ul></details>
+<details><summary>1.0.0</summary><ul class="need"><li>Az első kiadás</li></ul></details>
+<!-- /UJDONSAGOK -->
+  </div>
+</section>
+
+<section class="get" id="letoltes" data-energy="1" data-dim=".8">
+  <div class="year" aria-hidden="true">2<div class="slot"></div>27</div>
+  <h2 id="getTitle">Hamarosan érkezik</h2>
+  <p class="lead" id="getText">A JARVIS 2027-ben jön. A letöltés itt nyílik majd meg.</p>
+  <div id="getBtn"><button class="pill" disabled>Letöltés Windows 11-re: hamarosan</button></div>
+</section>
+</main>
+<footer><span>© 2026 horvath3. Minden jog fenntartva. A termék- és cégnevek a tulajdonosaiké.</span><span><a href="https://github.com/horvath3/JARVIS-letoltes/releases">Kiadások a GitHubon</a> &nbsp; <a href="#kezdet">Vissza az elejére</a></span></footer>
+
+<script>
+/* ───── EZT ÁTÍRVA FRISSÜL AZ OLDAL ─────
+   letoltes: a telepítő címe. Ha üres, a gomb "hamarosan" feliratú és nem kattintható.
+   verzio:   a letölthető telepítő verziója. A letöltés mindig a GitHub legújabb kiadását adja, új verziónál itt csak a számot írd át.
+   trailer:  a megjelenési trailer elkészültekor cseréld le a fájlt (és a trailer-kep.jpg borítót). */
+const OLDAL = { letoltes: "https://github.com/horvath3/JARVIS-letoltes/releases/latest/download/JARVIS-Telepito.exe", verzio: "1.0.6", trailer: "trailer.mp4" };
+</script>
+<script id="frag" type="x-shader">
+precision highp float;
+uniform vec2 size; uniform float time; uniform vec3 orb; uniform float energy; uniform float mood; uniform float dim;
+float hash(vec2 p){ p = fract(p * vec2(234.34, 435.345)); p += dot(p, p + 34.23); return fract(p.x * p.y); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0., a = .55; mat2 m = mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<3;i++){ v += a*noise(p); p = m*p; a *= .45; } return v; }
+const vec3 INK = vec3(.020,.066,.086), SEA = vec3(.045,.235,.275), FOAM = vec3(.42,.80,.74), EMBER = vec3(.80,.285,.125), AMBER = vec3(1.,.70,.40);
+/* ugyanaz a selyem és üveggömb, mint a programban (jarvis/ui/scene.glsl) */
+vec3 silk(vec2 p){
+  float t = time * .035;
+  vec2 q = vec2(fbm(p*.9 + vec2(t, -t*.6)), fbm(p*.9 + vec2(4.7 - t*.5, 1.9 + t)));
+  float fold = .5 + .5*sin((p.y*1.15 + p.x*.55 + q.x*2.3 - q.y*1.1)*3.1 + q.y*3.);
+  float ribs = pow(.5 + .5*sin((p.y*1.15 + p.x*.55 + q.x*2.3 - q.y*1.1)*34. + q.x*9.), 3.);
+  vec3 c = mix(INK, SEA, smoothstep(.15, .95, fold*.75 + q.x*.35));
+  float warm = smoothstep(.35, .95, q.y + p.x*.22 - p.y*.10 + .06);
+  c = mix(c, EMBER*.62, warm*fold*.72);
+  c *= .80 + .42*ribs;
+  return c + pow(fold, 16.) * mix(FOAM*.26, AMBER*.55, warm) * (.55 + .6*ribs);
+}
+void main(){
+  vec2 px = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+  float unit = size.y;
+  vec2 d = (px - orb.xy) / orb.z; float r = length(d), aa = 1.6 / orb.z;
+  vec3 c = vec3(0.);
+  if (r > 1. - aa) {
+    vec2 p = (px - size*.5) / unit * 2.;
+    c = silk(p) * (1. - .30*smoothstep(.6, 1.9, length(p*vec2(.75,1.)))) * dim;
+    c *= 1. - .42*exp(-pow(length((d - vec2(0., .32))*vec2(1.,1.15)), 2.)*1.1);
+    c += mix(AMBER, FOAM, mood) * exp(-max(r-1.,0.)*3.4) * (.10 + .34*energy);
+  }
+  if (r < 1. + aa) {
+    float z = sqrt(max(0., 1. - r*r)); vec3 n = vec3(d, z);
+    vec2 back = d * (1. - 2.*pow(1. - z, 1.5)) * orb.z / unit * 2.6, at = (orb.xy - size*.5) / unit * 2.;
+    vec3 g = vec3(silk(at + back*.92).r, silk(at + back).g, silk(at + back*1.08).b)*1.25 + .015;
+    float speed = time*.62;
+    vec2 s = d*(1.15 + .35*(1.-z)); float a = r*1.9 - speed*.6; s = mat2(cos(a), -sin(a), sin(a), cos(a))*s;
+    float w = fbm(s*1.7 + vec2(speed, -speed*.7));
+    float w2 = fbm(s*2.6 - vec2(speed*.8, speed*.3) + w*2.2);
+    float thread = pow(max(0., 1. - abs(w2*2. - 1.02)), 9.) * smoothstep(1., .25, r);
+    vec3 hot = mix(AMBER, FOAM, mood), deep = mix(EMBER, SEA*2.4, mood);
+    g += deep * smoothstep(.35,.95,w) * (.35 + .55*energy) * smoothstep(1.,.3,r);
+    g += hot * thread * (.75 + 1.2*energy);
+    g += mix(hot, vec3(1.,.96,.9), .55) * exp(-r*r*4.2) * (.22 + .50*energy);
+    g += pow(1. - z, 3.2) * mix(vec3(.80,.95,.95), hot, .35 + .35*n.y) * .72;
+    vec2 win = (d - vec2(-.30,-.52)) * mat2(.86,-.5,.5,.86) / vec2(.40,.17);
+    g += vec3(1.,.985,.96) * (pow(max(dot(n, normalize(vec3(-.45,-.72,.62))), 0.), 42.)*.55 + .50*smoothstep(1., .15, length(win)));
+    g += vec3(1.,.80,.56) * pow(max(dot(n, normalize(vec3(.42,.80,.30))), 0.), 14.) * .42;
+    c = mix(c, g, smoothstep(1. + aa, 1. - aa, r));
+  }
+  c = c / (1. + max(c - .75, 0.)*.55);
+  gl_FragColor = vec4(c + (hash(gl_FragCoord.xy + fract(time)) - .5) / 200., 1.);
+}
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id), root = document.documentElement;
+const clamp = (x) => Math.min(1, Math.max(0, x)), seg = (p, a, b) => clamp((p - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+root.classList.add("js"); root.classList.toggle("calm", still.matches);
+still.addEventListener("change", () => location.reload());
+
+/* letöltés és trailer */
+if (OLDAL.letoltes) {
+  const a = document.createElement("a"); a.className = "pill"; a.href = OLDAL.letoltes; a.download = ""; a.textContent = "Korai változat letöltése"; $("getBtn").replaceChildren(a);
+  $("heroGet").textContent = "Korai változat letöltése"; $("getTitle").textContent = "Hamarosan érkezik, de már kipróbálhatod"; $("getText").textContent = `A végleges JARVIS 2027-ben jön. Ez a korai, ${OLDAL.verzio} változat Windows 11-re, kb. 790 MB. A Windows figyelmeztethet, mert a telepítő még nincs digitálisan aláírva.`; $("faqWhen").textContent = "A korai változat már most, ennek az oldalnak az alján. A végleges 2027-ben jön, a program még aktív fejlesztés alatt áll.";
+}
+const video = $("video"); video.src = OLDAL.trailer;
+$("play").onclick = () => { $("play").hidden = true; $("play").style.display = "none"; video.controls = true; video.focus(); video.play().catch(() => {}); };
+
+/* próbakártya */
+const question = $("cardText").textContent, buttons = [...$("cardBtns").children];
+const answer = (text) => { $("cardText").textContent = text; const again = document.createElement("button"); again.className = "pill small ghost"; again.textContent = "Újra"; again.onclick = () => { $("cardText").textContent = question; $("cardBtns").replaceChildren(...buttons); buttons[0].focus(); }; $("cardBtns").replaceChildren(again); again.focus(); };
+$("yes").onclick = () => answer("Rendben, a mappa a Lomtárban van. Onnan vissza is hozhatod.");
+$("no").onclick = () => answer("Rendben, nem nyúlok hozzá.");
+
+/* a görgetéssel vezérelt példafeladat */
+const ASK = $("ask").textContent, GAME = $("find").textContent, desk = $("desk"), arrow = $("arrow"), ring = arrow.querySelector("i");
+const captions = [...$("capt").children], steps = [...$("plan").children], games = [...$("games").children];
+const STOPS = [[0, null], [.30, null], [.37, "icon"], [.43, "icon"], [.49, "find"], [.62, "find"], [.69, "drive"], [.73, "drive"], [.79, "inst"], [1, "inst"]], CLICKS = [.385, .50, .70, .80], DONE = [.44, .64, .72, .96];
+const spot = (id, D) => { if (!id) return [D.width * .52, D.height * .62]; const b = $(id).getBoundingClientRect(); return [b.left - D.left + Math.min(b.width * .5, 90), b.top - D.top + b.height * .55]; };
+const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+function demo(p) {
+  setText($("ask"), ASK.slice(0, Math.round(ASK.length * seg(p, .02, .18))));
+  setText($("find"), GAME.slice(0, Math.round(GAME.length * seg(p, .51, .61))));
+  setText($("state"), p < .19 ? "Figyelek" : p < .27 ? "Gondolkodom" : p < .96 ? "Dolgozom" : "Kész vagyok");
+  const at = p < .19 ? 0 : p < .32 ? 1 : p < .8 ? 2 : 3;
+  captions.forEach((n, i) => { n.classList.toggle("on", i === at); n.classList.toggle("gone", i < at); });
+  steps.forEach((n, i) => { const from = i ? DONE[i - 1] : .28; n.className = p >= DONE[i] ? "ok" : p >= from ? "now-on" : ""; n.style.opacity = p > .2 + i * .02 ? 1 : 0; });
+  const open = ease(seg(p, .385, .44)); $("win").style.transform = `translateY(${(1 - open) * 60}px) scale(${mix(.55, 1, open)})`; $("win").style.opacity = clamp(open * 3);
+  $("icon").classList.toggle("open", p > .385); $("find").classList.toggle("hot", p > .5 && p < .64); $("drive").classList.toggle("hot", p > .7);
+  games.forEach((n, i) => { n.style.opacity = i ? 1 - seg(p, .55, .62) * .85 : 1; n.style.background = !i && p > .62 ? "rgba(143,227,207,.22)" : ""; });
+  $("load").style.transform = `scaleX(${seg(p, .81, .96)})`;
+  const D = desk.getBoundingClientRect(); let k = 0; while (k < STOPS.length - 2 && p > STOPS[k + 1][0]) k++;
+  const a = spot(STOPS[k][1], D), b = spot(STOPS[k + 1][1], D), t = ease(seg(p, STOPS[k][0], STOPS[k + 1][0])), bow = Math.sin(t * Math.PI) * Math.hypot(b[0] - a[0], b[1] - a[1]) * .12;
+  arrow.style.transform = `translate(${mix(a[0], b[0], t) + bow}px, ${mix(a[1], b[1], t) - bow}px)`;
+  const hit = CLICKS.find((c) => p >= c && p < c + .03), h = hit === undefined ? 0 : (p - hit) / .03; ring.style.opacity = h ? 1 - h : 0; ring.style.transform = `scale(${.3 + h})`;
+}
+
+/* „Állj”: a teljes háttér is megáll */
+const says = [...$("says").children], WORDS = [[-1, .20], [.25, .49], [.54, .74], [.79, 2]];
+function stop(p) { says.forEach((n, i) => { const [a, b] = WORDS[i], o = Math.min(seg(p, a - .04, a + .015), 1 - seg(p, b - .015, b + .04)); n.style.opacity = o; n.style.visibility = o ? "visible" : "hidden"; n.style.transform = `scale(${mix(.94, 1, o)})`; }); }
+
+/* a gömb szakaszonként a .slot helyekre ül be */
+const sections = [...document.querySelectorAll("section[data-energy]")].map((n) => ({ n, slot: n.querySelector(".slot"), energy: +n.dataset.energy, dim: +n.dataset.dim }));
+const lines = [...$("can").children];
+const place = (s) => { if (!s.slot) return [innerWidth * 1.1, innerHeight * .5, innerHeight * .12]; const b = s.slot.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b.width / 2]; };
+const progress = (n) => { const b = n.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight)); };
+const look = { orb: [0, 0, 1], energy: .3, dim: .8, mood: 0 }; let halted = false, pDemo = 0, pStop = 0;
+function layout() {
+  const H = innerHeight, boxes = sections.map((s) => s.n.getBoundingClientRect()); let i = 0;
+  while (i < sections.length - 1 && boxes[i + 1].top < H * .92) i++;
+  const from = sections[Math.max(0, i - 1)], to = sections[i], t = i ? ease(seg(H * .92 - boxes[i].top, 0, H * .72)) : 1, a = place(from), b = place(to);
+  look.orb = a.map((v, j) => mix(v, b[j], t)); look.dim = mix(from.dim, to.dim, t); look.energy = mix(from.energy, to.energy, t);
+  if (still.matches) return;
+  const near = $("munka").getBoundingClientRect(); if (near.top < H && near.bottom > 0) { const p = progress($("munka")); pDemo += (p - pDemo) * .22; demo(pDemo); }
+  pStop = progress($("allj")); if (to.n.id === "allj") stop(pStop);
+  halted = to.n.id === "allj" && pStop > .23 && pStop < .76;
+  const f = $("frame").getBoundingClientRect(); if (f.top < H * 1.4 && f.bottom > -H) $("frame").style.transform = `scale(${mix(.74, 1, ease(seg(H - f.top, 0, H * .72)))})`;
+  let best = 0, gap = 1e9; lines.forEach((n, j) => { const r = n.getBoundingClientRect(), g = Math.abs(r.top + r.height / 2 - H * .5); if (g < gap) { gap = g; best = j; } }); lines.forEach((n, j) => n.classList.toggle("on", j === best));
+}
+
+/* háttér */
+const canvas = $("sky"), gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" }); let U = null, budget = 1.1e6;
+if (gl) {
+  const make = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); return s; };
+  const prog = gl.createProgram(); gl.attachShader(prog, make(gl.VERTEX_SHADER, "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }")); gl.attachShader(prog, make(gl.FRAGMENT_SHADER, $("frag").textContent.trim())); gl.linkProgram(prog);
+  if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    U = Object.fromEntries(["size", "time", "orb", "energy", "mood", "dim"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  } else console.warn(gl.getProgramInfoLog(prog));
+}
+if (!U) root.classList.add("nogl");
+canvas.addEventListener("webglcontextlost", () => { U = null; root.classList.add("nogl"); canvas.style.visibility = "hidden"; });
+let clock = 40, pace = 1, last = performance.now(), slow = 0, moved = 0, odd = false, energy = .3, mood = 0;
+addEventListener("scroll", () => { moved = performance.now(); }, { passive: true });
+function paint() {
+  const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(budget / (w * h))), W = Math.round(w * k), H = Math.round(h * k);
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); }
+  gl.uniform2f(U.size, W, H); gl.uniform1f(U.time, clock); gl.uniform3f(U.orb, look.orb[0] * k, look.orb[1] * k, Math.max(4, look.orb[2] * k)); gl.uniform1f(U.energy, energy); gl.uniform1f(U.mood, mood); gl.uniform1f(U.dim, look.dim);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(100, now - last); last = now; layout();
+  pace += ((halted || still.matches ? 0 : 1) - pace) * .12; clock += dt / 1000 * pace;
+  energy += ((halted ? .12 : look.energy) - energy) * .1; mood += ((halted ? 1 : 0) - mood) * .1;
+  if (dt > 30 && dt < 100) { if (++slow > 24 && budget > 2.2e5) { budget *= .7; slow = 0; } } else slow = Math.max(0, slow - .5); // gyengébb gépen kisebb felbontás
+  odd = !odd; if (U && (now - moved < 500 || odd)) paint(); // álló oldalnál fele annyi képkocka
+}
+if (!still.matches) { demo(0); stop(0); }
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
