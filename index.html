@@ -172,6 +172,8 @@ summary::after { content: ""; position: absolute; right: 6px; top: 24px; width: 
 details[open] summary::after { transform: rotate(225deg); }
 details p { padding-bottom: 20px; color: #dfe6e2; }
 
+.fresh { margin-top: 34px; color: var(--soft); }
+
 /* letöltés */
 .get { min-height: 128svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; padding: 18vh var(--gut) 12vh; }
 .year { display: flex; align-items: center; justify-content: center; font: 700 clamp(104px, 27vw, 400px)/.8 var(--display); letter-spacing: -.02em; }
@@ -334,8 +336,7 @@ footer { background: var(--ink); padding: 30px var(--gut); display: flex; flex-w
 <div><h3>Munka közben</h3><ul><li><b>Terv:</b> lépésekre bontja a feladatot, és mutatja, hol tart.</li><li><b>Közbeszólás:</b> „állj”, „várj”, „folytasd”, „nem azt, a másikat”. Ha megfogod az egeret, megvárja, amíg elengeded.</li><li><b>Kis nézet:</b> az ablak félreáll, és egy kis üveglap marad a képernyőn.</li><li><b>Visszakérdezés:</b> ha csak te tudsz dönteni, megkérdez, és megvárja a válaszod.</li></ul></div>
 <div><h3>Biztonság</h3><ul><li><b>Engedélykérés:</b> fizetés, törlés, üzenetküldés, fiókbeállítás, programfájl indítása és parancsfuttatás előtt. Kérheted minden lépésnél is.</li><li><b>Jelszó és kártyaszám:</b> ezeket nem írja be, neked kell megadnod.</li><li><b>Azonnali leállítás:</b> Ctrl + Alt + X, bármelyik programból.</li><li><b>Kulcsok:</b> a Windows hitelesítőadat-tárában vannak.</li></ul></div>
 <div><h3>Személyre szabás</h3><ul><li><b>Emlékek:</b> megjegyzi, amit kérsz, és figyelembe veszi a feladatoknál.</li><li><b>Előzmények:</b> lépésről lépésre visszanézhető, mit csinált, és újra is kérheted.</li><li><b>AI-motor:</b> Google Gemini, Anthropic Claude, OpenAI, xAI Grok vagy helyi Ollama.</li><li><b>Felvételek:</b> beállíthatod, hogy látszódjon-e az OBS-ben és a képernyőképeken.</li></ul></div>
-<div><h3>Segítség és telepítés</h3><ul><li><b>Bemutató:</b> az első indításkor körbevezet, és újranézhető.</li><li><b>Telepítő:</b> ugyanaz a fájl telepít és frissít, a beállításaid megmaradnak.</li></ul></div>
-<div><h3>Fejlesztés alatt, még nem tölthető le</h3><ul><li><b>Bővebb telepítő (1.0.7):</b> mindig megmutatja, mi az új a nálad lévő változat óta, alatta pedig az előző változatok újdonságait.</li><li><b>Javított eltávolító (1.0.8):</b> a fájlra kattintva is mindig az eltávolítás nyílik meg.</li></ul></div>
+<div><h3>Segítség és telepítés</h3><ul><li><b>Bemutató:</b> az első indításkor körbevezet, és újranézhető.</li><li><b>Telepítő:</b> ugyanaz a fájl telepít és frissít, a beállításaid megmaradnak.</li><li><b>Újdonságok a telepítőben:</b> mindig megmutatja, mi az új a nálad lévő változat óta, alatta pedig a korábbi változatokat.</li><li><b>Eltávolító:</b> a fájljára kattintva is mindig az eltávolítás nyílik meg.</li></ul></div>
 <!-- /FUNKCIOK -->
     </div>
   </div>
@@ -392,9 +393,11 @@ footer { background: var(--ink); padding: 30px var(--gut); display: flex; flex-w
 <section class="solid" id="ujdonsagok">
   <div class="wrap">
 <!-- UJDONSAGOK -->
-<h2>Újdonságok: 1.0.6</h2>
-<ul class="news"><li>Az OBS-ben, a képernyőképeken és a felvételeken is látszik; a Beállításokban kikapcsolható</li><li>Nagyobb, fényesebb gömb: a te hangodra zölden, az övére borostyánszínben hullámzik</li><li>Nem süketül meg többé: zajban, zenében, elnémuló mikrofonnál és feladat után is hallja az új kérést</li><li>Ha kérdez, türelmesen megvárja a válaszodat, és az „Igen, kérlek” vagy „Jó, csináld” is elég neki</li><li>Mindig kiírja, hogy épp hallgat-e, vagy előbb a nevét kell mondanod</li><li>Lefagyott feladat után sem kell újraindítani</li><li>Jóval ritkábban ébred fel tévedésből, és kikapcsolva sosem figyel magától; a funkció béta jelölést kapott</li><li>Jobban érti a kérést: ha megnevezel egy indítót (például Wargaming), azt használja, nem a Steamet</li><li>Új beállítás: pontosabb magyar beszédértés a Google Geminivel</li><li>A „Jarvis” szóra a kis üveglap felül középen jelenik meg, és onnan beszél veled</li><li>Felirat az üveglap mellett: szóról szóra mutatja, amit JARVIS mond</li><li>Javítva: engedélyezés után a kattintás a Gépház felugró menüiben is célba ér, így az eltávolítás végigmegy</li><li>Ha egy program maga is rákérdez, a második engedélykérés kiírja, hogy ez a végleges megerősítés</li><li>Ha egy engedélyezett kattintás után nem történik semmi, JARVIS észreveszi, és más módot keres</li></ul>
+<h2>Újdonságok: 1.0.8</h2>
+<ul class="news"><li>Javítva: az eltávolító mindig az eltávolítást nyitja meg, nem a telepítés vagy frissítés ablakát</li></ul>
 <h3>Korábbi változatok</h3>
+<details><summary>1.0.7</summary><ul class="need"><li>A telepítő mindig megmutatja az újdonságokat: frissítéskor azt, ami a nálad lévő változat óta új</li><li>Alatta az előző változatok újdonságait is végignézheted</li></ul></details>
+<details><summary>1.0.6</summary><ul class="need"><li>Az OBS-ben, a képernyőképeken és a felvételeken is látszik; a Beállításokban kikapcsolható</li><li>Nagyobb, fényesebb gömb: a te hangodra zölden, az övére borostyánszínben hullámzik</li><li>Nem süketül meg többé: zajban, zenében, elnémuló mikrofonnál és feladat után is hallja az új kérést</li><li>Ha kérdez, türelmesen megvárja a válaszodat, és az „Igen, kérlek” vagy „Jó, csináld” is elég neki</li><li>Mindig kiírja, hogy épp hallgat-e, vagy előbb a nevét kell mondanod</li><li>Lefagyott feladat után sem kell újraindítani</li><li>Jóval ritkábban ébred fel tévedésből, és kikapcsolva sosem figyel magától; a funkció béta jelölést kapott</li><li>Jobban érti a kérést: ha megnevezel egy indítót (például Wargaming), azt használja, nem a Steamet</li><li>Új beállítás: pontosabb magyar beszédértés a Google Geminivel</li><li>A „Jarvis” szóra a kis üveglap felül középen jelenik meg, és onnan beszél veled</li><li>Felirat az üveglap mellett: szóról szóra mutatja, amit JARVIS mond</li><li>Javítva: engedélyezés után a kattintás a Gépház felugró menüiben is célba ér, így az eltávolítás végigmegy</li><li>Ha egy program maga is rákérdez, a második engedélykérés kiírja, hogy ez a végleges megerősítés</li><li>Ha egy engedélyezett kattintás után nem történik semmi, JARVIS észreveszi, és más módot keres</li></ul></details>
 <details><summary>1.0.5</summary><ul class="need"><li>Javítva: a kis üveglapon mindig látszik a beviteli mező, a mikrofon és minden gomb</li><li>Hosszú kérésnél és kérdésnél sem csúszik szét az üveglap, így munka közben is közbeszólhatsz</li></ul></details>
 <details><summary>1.0.4</summary><ul class="need"><li>Javítva: engedélyezéskor nem zárul be a program menüje, például a Gépház Eltávolítás menüje</li><li>Ha egy menü mégis bezárul, JARVIS újra kinyitja, és nem kérdezi meg még egyszer ugyanazt</li><li>Engedély után csak arra a gombra kattint, amire az engedélyt kapta</li></ul></details>
 <details><summary>1.0.3</summary><ul class="need"><li>Bemutató az első indításkor: körbevezet, és megmutatja, mit tud a JARVIS</li><li>Fejlesztési útmutató: hol tart a program, és hogyan frissíts</li><li>Mindkettő újranézhető: Beállítások, Segítség</li></ul></details>
@@ -403,6 +406,7 @@ footer { background: var(--ink); padding: 30px var(--gut); display: flex; flex-w
 <details><summary>1.0.0</summary><ul class="need"><li>Az első kiadás</li></ul></details>
 <!-- /UJDONSAGOK -->
   </div>
+  <p class="wrap fresh">A weboldal minden este 8 órakor frissül, ha van újdonság. A letöltés gomb mindig a legújabb kiadást adja.</p>
 </section>
 
 <section class="get" id="letoltes" data-energy="1" data-dim=".8">
@@ -417,9 +421,10 @@ footer { background: var(--ink); padding: 30px var(--gut); display: flex; flex-w
 <script>
 /* ───── EZT ÁTÍRVA FRISSÜL AZ OLDAL ─────
    letoltes: a telepítő címe. Ha üres, a gomb "hamarosan" feliratú és nem kattintható.
-   verzio:   a letölthető telepítő verziója. A letöltés mindig a GitHub legújabb kiadását adja, új verziónál itt csak a számot írd át.
+   verzio:   a letölthető telepítő verziója. A letöltés mindig a GitHub legújabb kiadását adja, ezt a számot a csomag\weboldal.py írja.
+             Ha a GitHubon már újabb kiadás van, az oldal magától annak a számát és újdonságait mutatja (legujabb függvény).
    trailer:  a megjelenési trailer elkészültekor cseréld le a fájlt (és a trailer-kep.jpg borítót). */
-const OLDAL = { letoltes: "https://github.com/horvath3/JARVIS-letoltes/releases/latest/download/JARVIS-Telepito.exe", verzio: "1.0.6", trailer: "trailer.mp4" };
+const OLDAL = { letoltes: "https://github.com/horvath3/JARVIS-letoltes/releases/latest/download/JARVIS-Telepito.exe", verzio: "1.0.8", trailer: "trailer.mp4" };
 </script>
 <script id="frag" type="x-shader">
 precision highp float;
@@ -488,6 +493,26 @@ if (OLDAL.letoltes) {
   const a = document.createElement("a"); a.className = "pill"; a.href = OLDAL.letoltes; a.download = ""; a.textContent = "Korai változat letöltése"; $("getBtn").replaceChildren(a);
   $("heroGet").textContent = "Korai változat letöltése"; $("getTitle").textContent = "Hamarosan érkezik, de már kipróbálhatod"; $("getText").textContent = `A végleges JARVIS 2027-ben jön. Ez a korai, ${OLDAL.verzio} változat Windows 11-re, kb. 790 MB. A Windows figyelmeztethet, mert a telepítő még nincs digitálisan aláírva.`; $("faqWhen").textContent = "A korai változat már most, ennek az oldalnak az alján. A végleges 2027-ben jön, a program még aktív fejlesztés alatt áll.";
 }
+/* Az Újdonságoknál mindig a GitHubon lévő legfrissebb kiadás áll, akkor is, ha az oldal szövege régebbi. Ha a GitHub nem érhető el, marad a beépített lista. */
+async function legujabb() {
+  const szam = v => v.split(".").reduce((n, x) => n * 1000 + +x, 0);
+  try {
+    const kiadas = await (await fetch("https://api.github.com/repos/horvath3/JARVIS-letoltes/releases/latest")).json(), uj = kiadas.tag_name.replace(/^v/, "");
+    if (!/^\d+\.\d+\.\d+$/.test(uj) || szam(uj) <= szam(OLDAL.verzio)) return;
+    const reszek = [];
+    for (const sor of kiadas.body.split(/\r?\n/)) {
+      const fej = sor.match(/^(?:###\s+|<summary>)(\d+\.\d+\.\d+)/);
+      if (fej) reszek.push([fej[1], []]); else if (/^#/.test(sor)) reszek.push(["", []]); else if (sor.startsWith("- ") && reszek.length) reszek.at(-1)[1].push(sor.slice(2));
+    }
+    const jo = reszek.filter(r => r[0] && r[1].length); if (!jo.length || jo[0][0] !== uj) return;
+    const elem = (nev, szoveg, osztaly) => { const e = document.createElement(nev); if (szoveg) e.textContent = szoveg; if (osztaly) e.className = osztaly; return e; };
+    const lista = (sorok, osztaly) => { const l = elem("ul", "", osztaly); l.append(...sorok.map(s => elem("li", s))); return l; };
+    const regiek = jo.slice(1).map(([v, sorok]) => { const d = elem("details"); d.append(elem("summary", v), lista(sorok, "need")); return d; });
+    document.querySelector("#ujdonsagok .wrap").replaceChildren(elem("h2", "Újdonságok: " + uj), lista(jo[0][1], "news"), ...(regiek.length ? [elem("h3", "Korábbi változatok"), ...regiek] : []));
+    $("getText").textContent = $("getText").textContent.replace(OLDAL.verzio, uj); OLDAL.verzio = uj;
+  } catch { /* marad a beépített lista */ }
+}
+legujabb();
 const video = $("video"); video.src = OLDAL.trailer;
 $("play").onclick = () => { $("play").hidden = true; $("play").style.display = "none"; video.controls = true; video.focus(); video.play().catch(() => {}); };
 
